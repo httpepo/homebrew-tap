@@ -7,6 +7,7 @@ cask "lumus" do
   desc "Animated wallpaper editor"
   homepage "https://github.com/httpepo/lumus"
 
+  auto_updates true
   depends_on arch: :arm64
   depends_on macos: :tahoe
 

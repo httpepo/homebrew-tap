@@ -14,6 +14,10 @@ The cask installs `Lumus.app` in `/Applications`. It also links `lumusctl`, the 
 
 ## Upgrade Lumus
 
+Lumus updates itself. When a new version is out, the home screen shows it under "Novidades" with an "Atualizar" button. Lumus downloads the new version, checks that the same developer signed it and asks to restart. The new version installs when Lumus restarts.
+
+Because the app updates itself, the cask sets `auto_updates true`. Homebrew then upgrades Lumus only when the app in Applications is older than the cask, so it leaves a Lumus that already updated itself alone. To upgrade with Homebrew:
+
 ```sh
 brew upgrade --cask lumus
 ```
