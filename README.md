@@ -32,6 +32,7 @@ Quit Lumus before you uninstall it. `brew uninstall` quits only the editor, so t
 `--zap` also ends the desktop agent and the menu bar icon, and it moves these paths to the Trash:
 
 - `~/Library/Application Support/Lumus`, which holds your saved wallpapers and animations
+- `~/Library/Caches/local.lumus.app` and `~/Library/HTTPStorages/local.lumus.app`, which hold the network cache of the check for a newer Lumus
 - `~/Library/Preferences/local.lumus.app.plist`, which holds the Lumus preferences
 
 To remove them with the app, run this command instead of the one in step 2:

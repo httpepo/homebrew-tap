@@ -21,6 +21,8 @@ cask "lumus" do
       ],
       trash:     [
         "~/Library/Application Support/Lumus",
+        "~/Library/Caches/local.lumus.app",
+        "~/Library/HTTPStorages/local.lumus.app",
         "~/Library/Preferences/local.lumus.app.plist",
       ]
 end
