@@ -1,8 +1,9 @@
 # Homebrew tap
 
-This tap holds the Homebrew casks for these macOS apps:
+This tap holds the Homebrew casks for two macOS apps:
 
 - [Lumus](https://github.com/httpepo/lumus), an app for designing animated wallpapers.
+- [Mentra](https://github.com/httpepo/mentra), which turns the notch into a Dynamic Island.
 
 ## Lumus
 
@@ -49,6 +50,49 @@ To remove them with the app, run this command instead of the one in step 2:
 brew uninstall --zap --cask lumus
 ```
 
+## Mentra
+
+### Install Mentra
+
+Mentra needs macOS 15 or later, on Apple silicon or Intel.
+
+```sh
+brew install --cask httpepo/tap/mentra
+```
+
+The cask installs `Mentra.app` in `/Applications`.
+
+### Upgrade Mentra
+
+```sh
+brew upgrade --cask mentra
+```
+
+If Mentra is running, Homebrew quits it and opens it again after the upgrade.
+
+### Uninstall Mentra
+
+1. In Mentra's settings, under **Agents**, turn off **Claude Code**. Otherwise Claude Code keeps running Mentra's hook after Mentra is gone.
+2. Under **Face Unlock**, choose **Forget Face and Password…** to delete your saved password and face from the keychain. Homebrew cannot remove keychain items.
+3. Run `brew uninstall --cask mentra`. Homebrew quits Mentra first.
+
+#### Remove your settings
+
+`--zap` also moves these paths to the Trash:
+
+- `~/Library/Application Support/Mentra`, which holds Mentra's Claude Code hook and the events it hands to Mentra
+- `~/Library/Caches/app.mentra.Mentra`, which holds the last weather forecast and the motion artwork found for each album
+- `~/Library/HTTPStorages/app.mentra.Mentra`, which holds the cookies and other HTTP state of the weather, lyrics and artwork requests
+- `~/Library/Preferences/app.mentra.Mentra.plist`, which holds Mentra's settings
+
+To remove them with the app, run this command instead of the one in step 3:
+
+```sh
+brew uninstall --zap --cask mentra
+```
+
+`--zap` keeps `~/.claude/settings.json.mentra-backup`, the copy of Claude Code's settings from before Mentra first changed them.
+
 ## Maintain the tap
 
 The workflow `.github/workflows/update-casks.yml` runs every six hours. For each cask in `Casks`, it runs `scripts/update-cask.sh <cask>`. The script reads the latest release of the GitHub repository in the cask's `url`, downloads its disk image, and writes the new `version` and `sha256` into the cask. For each cask that changes, the workflow commits `chore(<cask>): update to <version>`. It then pushes the commits. A cask that fails to update fails the run, after the other casks are updated.
@@ -68,7 +112,7 @@ gh workflow enable update-casks.yml --repo httpepo/homebrew-tap
 `scripts/update-cask.sh` also runs on your Mac. It needs `gh` signed in to GitHub. From the root of a clone of this repository, run the script with the name of a cask, then commit and push the change:
 
 ```sh
-scripts/update-cask.sh lumus
+scripts/update-cask.sh mentra
 ```
 
 When the script succeeds, it prints the version in the cask. It stops without a change to the cask in these cases:
@@ -81,4 +125,4 @@ When the script succeeds, it prints the version in the cask. It stops without a 
 
 To replace the DMG of a published release, publish a new patch release instead, because the script refuses a changed DMG.
 
-To add a cask, put it in `Casks` with a `url` that downloads from the GitHub releases of its repository, as `Casks/lumus.rb` does. The workflow picks it up at its next run.
+To add a cask, put it in `Casks` with a `url` that downloads from the GitHub releases of its repository, as `Casks/mentra.rb` does. The workflow picks it up at its next run.
