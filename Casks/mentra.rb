@@ -7,6 +7,7 @@ cask "mentra" do
   desc "Dynamic Island for the notch"
   homepage "https://github.com/httpepo/mentra"
 
+  auto_updates true
   depends_on macos: :sequoia
 
   app "Mentra.app"

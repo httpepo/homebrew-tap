@@ -64,6 +64,10 @@ The cask installs `Mentra.app` in `/Applications`.
 
 ### Upgrade Mentra
 
+Mentra updates itself. When a new version is out, its menu bar menu shows an item such as **Update to Mentra 1.5.0…**, which opens **Settings > About**. Mentra downloads the new version there, checks that the same developer signed it, and installs it when you click **Restart Now**.
+
+Because the app updates itself, the cask sets `auto_updates true`. Homebrew then upgrades Mentra only when the app in Applications is older than the cask, so it leaves a Mentra that already updated itself alone. Mentra 1.3.0 and earlier cannot update themselves. To upgrade with Homebrew:
+
 ```sh
 brew upgrade --cask mentra
 ```
