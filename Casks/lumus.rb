@@ -1,6 +1,6 @@
 cask "lumus" do
-  version "2.3.2"
-  sha256 "f8296be211135ac923c05e13a4f65ec5db751167ce1d7a13ac3eaa9d350d84bf"
+  version "2.4.0"
+  sha256 "9b5db0027e4f117f217df12776271c9d767d3218c1dd1c1cbe9a9ea84ee15dbd"
 
   url "https://github.com/httpepo/lumus/releases/download/v#{version}/Lumus-#{version}.dmg"
   name "Lumus"
