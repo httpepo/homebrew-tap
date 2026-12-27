@@ -1,6 +1,6 @@
 cask "mentra" do
-  version "1.6.0"
-  sha256 "ccf518fab1780ce5fd63637e39f50bb4cd715f0994a6684379c18e9d80526c26"
+  version "1.6.1"
+  sha256 "3ef25863803389cc8e8ec6f345e3b4b3aa2d545f10a701e1feb6dbfadbdfcf7c"
 
   url "https://github.com/httpepo/mentra/releases/download/v#{version}/Mentra-#{version}.dmg"
   name "Mentra"
